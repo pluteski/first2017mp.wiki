@@ -24,7 +24,7 @@ Paths are discovered using a optimizing four-stage planner comprised of two back
 This can be viewed as a simplified form of a state lattice based planner using a globally fixed state lattice, static state-space and time, and single resolution lattice (cf. Wang et al., 2011, Hardy and Campbell, 2013 and Kala and Warwick, 2013). 
 
 3 Implementation Steps
-1. Discretized the configuration space into one inch squares and 360 degree headings.
+1. Discretized the configuration space into one inch squares and 180 or 360 degree headings.
 1. First stage backwards planner connects goal states with all other states that can be achieved in a single constant curvature path.
 1. Second stage backwards planner uses space-filling arcs to create tributaries of shorter paths that feed into the paths discovered in stage 1.
 1. Mask obstacles and unreachable states.
@@ -81,22 +81,16 @@ Figure 7. Sample of states take from a planning run. Two fleur-de-lis tributarie
 ![Figure 7. Two fleur-de-lis tributaries discovered by stage2 planner lead into a stage1 path](https://github.com/pluteski/first2017mp/blob/master/images/stage2_paths.png)
 
 Figure 8. Examples of stage 1 paths found by the planner. 
+![Figure 8. Examples of stage 1 paths found by the planner. ](https://github.com/pluteski/first2017mp/blob/master/images/stage1_paths.png)
 
-
-Figure 9. Examples of paths found by the planner having two stags. Some of the stage2 paths are 15” turns and the others are quick turns. A quick turn can be spotted by looking for an arrow that stays in the same location but swivels to a new heading.
-
-
-
-
-
-
+Figure 9. Examples of paths found by the planner having two stages. Some of the stage2 paths are 15” turns and the others are quick turns. A quick turn can be spotted by looking for an arrow that stays in the same location but swivels to a new heading.
+![Figure 9. Examples of paths found by the planner having two stages. ](https://github.com/pluteski/first2017mp/blob/master/images/stage2_paths_2.png)
 
 Figure 10. Examples of paths found by the planner having three stages.
- 
-
-
+![Figure 10. Examples of paths found by the planner having three stages.](https://github.com/pluteski/first2017mp/blob/master/images/stage3_paths.png)
 
 Figure 11. Examples of four stage paths found by the planner. Note use of reverse to back away from the wall. Also note the path near goal that backs away from the goal to find a better path to goal.
+![Figure 11. Examples of four stage paths found by the planner.](https://github.com/pluteski/first2017mp/blob/master/images/stage3_paths.png)
 
 
 
