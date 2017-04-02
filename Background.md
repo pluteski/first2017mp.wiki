@@ -50,7 +50,6 @@ This can be viewed as a simplified form of a state lattice based planner using a
 1. Reran planner for the side peg 
 
 
-
 Figure 0. Top view of one half of an airship. The red line corresponds to the lift and peg nearest the Alliance Station.  The blue lines correspond to the pegs on the other two lifts. The black diagonal lines between the pegs are the dividers.
 ![Figure 0. Top view of one half of an airship.](https://github.com/pluteski/first2017mp/blob/master/images/top_view_airship.png)
 
@@ -70,27 +69,16 @@ Figure 4b.  Example of unreachable state due to collision with divider.
 ![Figure 4b.  Example of unreachable state due to collision with divider.](https://github.com/pluteski/first2017mp/blob/master/images/collision_divider.png)
 
 Figure 4.  Sample of stage1 states taken from a planning run. Each of these states gives a path along the shortest distance circular arc leading directly towards the goal.
+![Figure 4.  Sample of stage1 states](https://github.com/pluteski/first2017mp/blob/master/images/stage1_state_flow.png)
 
-
-
-
-
-
-
-
 Figure 5.  Small sample of stage 2 paths from a training run. Stage 2 paths use a tight turn to join a stage 1 path (stage 1 path not show here). The turn radius is selected to be 15”, which is the smallest radius turn where the wheels on one side are in the same location before and after the maneuver. 
-
-
+[https://github.com/pluteski/first2017mp/blob/master/images/stage2_flow.png](Figure 5.  Small sample of stage 2 paths from a training run.)
 
-Figure 6. Sample of states take from a planning run.  Another small sample of stage2 paths, using a tight right hand turn (15” radius) taking the robot to a point where there is already a left hand turn available from stage1 that takes robot directly to a goal orientation.
+Figure 6. Another small sample of stage2 paths from a planning run, using a tight right hand turn (15” radius) taking the robot to a point where there is already a left hand turn available from stage1 that takes robot directly to a goal orientation.
+![Figure 6. Another small sample of stage2 paths](https://github.com/pluteski/first2017mp/blob/master/images/stage2_flow2.png)
 
-
-
-
 Figure 7. Sample of states take from a planning run. Two fleur-de-lis tributaries discovered by stage2 planner lead into a stage1 path that connects directly to a primary goal. Each of the tributaries follows a 15” right and left turn respectively, leading into the stage1 path, thereafter following a left hand turn having radius 51.0” the remainder of the way to goal.
-
-
-
+![Figure 7. Two fleur-de-lis tributaries discovered by stage2 planner lead into a stage1 path](https://github.com/pluteski/first2017mp/blob/master/images/stage2_paths.png)
 
 Figure 8. Examples of stage 1 paths found by the planner. 
 
