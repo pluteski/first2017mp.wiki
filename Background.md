@@ -1,7 +1,7 @@
-# Valkyrie Motion Planning for go to goal driver assist
+# **FIRST 2017 Motion Planning** for go to goal driver assist
 
 ## Findings
-This document explored means of precalculating the motion planning task related to placing a peg once in sight of the reflector strips, storing the trajectories in a lookup table to be queried at run time.  Simulations showed that this motion planning task can be achieved in almost every case by a combination of circular arcs, quickturns, and straightline reverse maneuvers.  These maneuvers could probably be calculated in real-time, a la A Path Following a Circular Arc. 
+This research project explored means of pre-calculating the motion planning task related to placing a peg once in sight of the reflector strips, storing the trajectories in a lookup table to be queried at run time.  Simulations showed that this motion planning task can be achieved in almost every case by a combination of circular arcs, quickturns, and straightline reverse maneuvers.  These maneuvers could probably be calculated in real-time, a la A Path Following a Circular Arc. 
 
 This was initially intended as a means of using a planner to discover optimized paths based on third-degree polynomials, but due to competing project priorities and the finding that quadratic curves were adequate ended up instead utilizing only circular arcs, quickturns, and straightline paths.  
 
@@ -23,7 +23,7 @@ Paths are discovered using a optimizing four-stage planner comprised of two back
 
 This can be viewed as a simplified form of a state lattice based planner using a globally fixed state lattice, static state-space and time, and single resolution lattice (cf. Wang et al., 2011, Hardy and Campbell, 2013 and Kala and Warwick, 2013). 
 
-3 Implementation Steps
+# Implementation Steps
 1. Discretized the configuration space into one inch squares and 180 or 360 degree headings.
 1. First stage backwards planner connects goal states with all other states that can be achieved in a single constant curvature path.
 1. Second stage backwards planner uses space-filling arcs to create tributaries of shorter paths that feed into the paths discovered in stage 1.
@@ -50,118 +50,112 @@ This can be viewed as a simplified form of a state lattice based planner using a
 1. Reran planner for the side peg 
 
 
-Figure 0. Top view of one half of an airship. The red line corresponds to the lift and peg nearest the Alliance Station.  The blue lines correspond to the pegs on the other two lifts. The black diagonal lines between the pegs are the dividers.
+## Figure 0. Top view of one half of an airship. The red line corresponds to the lift and peg nearest the Alliance Station.  The blue lines correspond to the pegs on the other two lifts. The black diagonal lines between the pegs are the dividers.
 ![Figure 0. Top view of one half of an airship.](https://github.com/pluteski/first2017mp/blob/master/images/top_view_airship.png)
 
-Figure 1. Circular arc paths discovered by the first stage planner.  Blue rectangle is outline of the robot.  Red line is the goal peg. Diagonal line is the divider. Upper border is the Alliance Station. 
+## Figure 1. Circular arc paths discovered by the first stage planner.  Blue rectangle is outline of the robot.  Red line is the goal peg. Diagonal line is the divider. Upper border is the Alliance Station. 
 ![Figure 1. Circular arc paths discovered by the first stage planner.](https://github.com/pluteski/first2017mp/blob/master/images/nested_arcs.png)
 
-Figure 2. Sample of paths discovered by stage 1 planner, all following a single arc.
+## Figure 2. Sample of paths discovered by stage 1 planner, all following a single arc.
 ![Figure 2. Sample of paths discovered by stage 1 planner, all following a single arc.](https://github.com/pluteski/first2017mp/blob/master/images/example_stage1_arc.png)
 
-Figure 3: fleur-de-lis pattern used in stage 2 planner. A robot near a first stage plan (depicted by the gold arrow) but pointing up, east, or south can smoothly join the direct path to goal found in stage 1 by using a right hand turn (the red path).  Ones lying below the first stage path and pointing down, east, or north can join it using a left turn (the blue path).
+## Figure 3: fleur-de-lis pattern used in stage 2 planner. A robot near a first stage plan (depicted by the gold arrow) but pointing up, east, or south can smoothly join the direct path to goal found in stage 1 by using a right hand turn (the red path).  Ones lying below the first stage path and pointing down, east, or north can join it using a left turn (the blue path).
 ![Figure 3: fleur-de-lis pattern used in stage 2 planner.](https://github.com/pluteski/first2017mp/blob/master/images/stage2_fleur_de_lis.png)
 
-Figure 4a: example of an unreachable state due to collision with field wall.
+## Figure 4a: example of an unreachable state due to collision with field wall.
 ![Figure 4a: example of an unreachable state due to collision with field wall.](https://github.com/pluteski/first2017mp/blob/master/images/collision_wall.png)
 
-Figure 4b.  Example of unreachable state due to collision with divider.
+## Figure 4b.  Example of unreachable state due to collision with divider.
 ![Figure 4b.  Example of unreachable state due to collision with divider.](https://github.com/pluteski/first2017mp/blob/master/images/collision_divider.png)
 
-Figure 4.  Sample of stage1 states taken from a planning run. Each of these states gives a path along the shortest distance circular arc leading directly towards the goal.
+## Figure 4.  Sample of stage1 states taken from a planning run. Each of these states gives a path along the shortest distance circular arc leading directly towards the goal.
 ![Figure 4.  Sample of stage1 states](https://github.com/pluteski/first2017mp/blob/master/images/stage1_state_flow.png)
 
-Figure 5.  Small sample of stage 2 paths from a training run. Stage 2 paths use a tight turn to join a stage 1 path (stage 1 path not show here). The turn radius is selected to be 15”, which is the smallest radius turn where the wheels on one side are in the same location before and after the maneuver. 
+## Figure 5.  Small sample of stage 2 paths from a training run. Stage 2 paths use a tight turn to join a stage 1 path (stage 1 path not show here). The turn radius is selected to be 15”, which is the smallest radius turn where the wheels on one side are in the same location before and after the maneuver. 
 [https://github.com/pluteski/first2017mp/blob/master/images/stage2_flow.png](Figure 5.  Small sample of stage 2 paths from a training run.)
 
-Figure 6. Another small sample of stage2 paths from a planning run, using a tight right hand turn (15” radius) taking the robot to a point where there is already a left hand turn available from stage1 that takes robot directly to a goal orientation.
+## Figure 6. Another small sample of stage2 paths from a planning run, using a tight right hand turn (15” radius) taking the robot to a point where there is already a left hand turn available from stage1 that takes robot directly to a goal orientation.
 ![Figure 6. Another small sample of stage2 paths](https://github.com/pluteski/first2017mp/blob/master/images/stage2_flow2.png)
 
-Figure 7. Sample of states take from a planning run. Two fleur-de-lis tributaries discovered by stage2 planner lead into a stage1 path that connects directly to a primary goal. Each of the tributaries follows a 15” right and left turn respectively, leading into the stage1 path, thereafter following a left hand turn having radius 51.0” the remainder of the way to goal.
+## Figure 7. Sample of states take from a planning run. Two fleur-de-lis tributaries discovered by stage2 planner lead into a stage1 path that connects directly to a primary goal. Each of the tributaries follows a 15” right and left turn respectively, leading into the stage1 path, thereafter following a left hand turn having radius 51.0” the remainder of the way to goal.
 ![Figure 7. Two fleur-de-lis tributaries discovered by stage2 planner lead into a stage1 path](https://github.com/pluteski/first2017mp/blob/master/images/stage2_paths.png)
 
-Figure 8. Examples of stage 1 paths found by the planner. 
+## Figure 8. Examples of stage 1 paths found by the planner. 
 ![Figure 8. Examples of stage 1 paths found by the planner. ](https://github.com/pluteski/first2017mp/blob/master/images/stage1_paths.png)
 
-Figure 9. Examples of paths found by the planner having two stages. Some of the stage2 paths are 15” turns and the others are quick turns. A quick turn can be spotted by looking for an arrow that stays in the same location but swivels to a new heading.
+## Figure 9. Examples of paths found by the planner having two stages. Some of the stage2 paths are 15” turns and the others are quick turns. A quick turn can be spotted by looking for an arrow that stays in the same location but swivels to a new heading.
 ![Figure 9. Examples of paths found by the planner having two stages. ](https://github.com/pluteski/first2017mp/blob/master/images/stage2_paths_2.png)
 
-Figure 10. Examples of paths found by the planner having three stages.
+## Figure 10. Examples of paths found by the planner having three stages.
 ![Figure 10. Examples of paths found by the planner having three stages.](https://github.com/pluteski/first2017mp/blob/master/images/stage3_paths.png)
 
-Figure 11. Examples of four stage paths found by the planner. Note use of reverse to back away from the wall. Also note the path near goal that backs away from the goal to find a better path to goal.
+## Figure 11. Examples of four stage paths found by the planner. Note use of reverse to back away from the wall. Also note the path near goal that backs away from the goal to find a better path to goal.
 ![Figure 11. Examples of four stage paths found by the planner.](https://github.com/pluteski/first2017mp/blob/master/images/stage3_paths.png)
 
 
-
-
-
-Progress
+# Compute time
 Stage 1 takes about 7 hours.
 Stage 2 takes about 1 hour.
 Stage 3 takes about 45 minutes
 Stage 4 takes about 20 minutes
 
+# Summary of results
 The planner is able to cover 99.7% of the state space using combinations of circular arcs, quickturns, and straightline maneuvers, including reverse direction.  
-Lookup Table Size (estimated)
-Grid world states
+
+# Lookup Table Size
 The size of the configuration space is the number of grids in the discretized x,y plane times the number of angles in the discretized circle. Suppose the virtual playing field is 10’ x 10’, discretized into 1” square cells, and the bearing (the angle measured in degrees relative to the optimal goal configuration) is discretized into 60 allowable values.  
 
-(NOTE : following needs to be updated to reflect actual playing field size, which is 6.5’ x 13’, and actual angle discretization used, which is 360.  Total number of states is 4.5M, however the size of each path will be smaller because almost all paths will use circular arc instead of cubic spline.)
+NOTE : following needs to be updated to reflect actual playing field size and actual angle discretization used.  
 
-Then the number of configurations is 1 (cell/inch^2) x 6.5 (feet) x 12 (inch/foot) x 13.5 (feet) x 12 (inch/foot) * 360 (degrees/circle) = 4,635,720.  
+The number of configurations is 1 (cell/inch^2) x 6.5 (feet) x 12 (inch/foot) x 13.5 (feet) x 12 (inch/foot) * 360 (degrees/circle) = 4,635,720.  
 
 This is the number of rows in the lookup table. 
 
 Each row contains:
-Key: x, y, heading (2 short ints, 1 int) = 4 bytes
-Path: 
-Turn type : char = 1 byte
-Four turn types: lh, rh, straightline, quickturn.
-r : turning radius (2 byte float)
-rotation : for quickturn (2 bytes)
-Key : key of next waypoint = 4 bytes
-Dist : distance to next waypoint or goal ( 2 bytes)
+* Key: x, y, heading (2 short ints, 1 int) = 4 bytes
+* Path: 
+  * Turn type : char = 1 byte
+  * Four turn types: lh, rh, straightline, quickturn.
+  * r : turning radius (2 byte float)
+  * rotation : for quickturn (2 bytes)
+  * Key : key of next waypoint = 4 bytes
+  * Dist : distance to next waypoint or goal ( 2 bytes)
 
 15 bytes * 5.5 million rows =  83 MB x 2 tables = 176 MB total.
 
-We need to have two tables, one for the north peg (closest to alliance station), and one for the two side pegs.
+This would need to utilize two tables, one for the north peg closest to alliance station, and one for the two side pegs.
 
 
+# Results
+See file [results.txt](https://github.com/pluteski/first2017mp/blob/master/results.txt) in this github repo for most recent full results.
 
-Planner Progress
-See file results.txt in the github repo for full results.
+See the IPYNB files (e.g., [sample_trajectories.ipynb] in this github repo for additional visualizations (e.g., [sample_trajectories.ipynb](https://github.com/pluteski/first2017mp/blob/master/sample_trajectories.ipynb)) and simulation results (e.g., [test.ipynb](https://github.com/pluteski/first2017mp/blob/master/test.ipynb)).
 
-https://github.com/valkyrierobotics/motionplanning
+# Example summary stats from an actual run
+`MarkP-MacBook-Pro:motionplanning mark$ python motion_planner.py --dev`
+`2017-02-20 18:21:32,355 - INFO - Running motion_planner.py`
+`Running dev code block`
+`Loading config file from stage4.pickle`
+`Loading unreachables from unreachables.pickle`
+`2017-02-20 18:25:37,333 - INFO - Total number of reachable states:       2498840`
+`2017-02-20 18:25:44,046 - INFO - Num stage1 paths :   130239`
+`2017-02-20 18:25:44,046 - INFO - Num stage2 paths :  1413357`
+`2017-02-20 18:25:44,046 - INFO - Num stage3 paths :   797128`
+`2017-02-20 18:25:44,046 - INFO - Num stage4 paths :   192883`
+`2017-02-20 18:25:46,423 - INFO - Num stage1 / lh  :   127000`
+`2017-02-20 18:25:46,423 - INFO - Num stage1 / rh  :     3239`
+`2017-02-20 18:25:50,197 - INFO - Num stage2 / lh  :   651182`
+`2017-02-20 18:25:50,197 - INFO - Num stage2 / rh  :   762175`
+`2017-02-20 18:25:53,092 - INFO - Num stage3 / lh  :   797128`
+`2017-02-20 18:25:53,092 - INFO - Num stage3 / rh  :        0`
+`2017-02-20 18:25:55,902 - INFO - Num stage4 / fwd :     1832`
+`2017-02-20 18:25:55,902 - INFO - Num stage4 / rev :   191051`
+`2017-02-20 18:25:57,336 - INFO - Number of states having a path:         2533607`
+`2017-02-20 18:25:57,336 - INFO - Number of these that are unreachable:         0    (Should be 0)`
+`2017-02-20 18:25:59,619 - INFO - Number reachable states lacking path:      7977`
+`2017-02-20 18:25:59,619 - INFO - Percent reachable states having path:      99.7`
+`elapsed 4.5`
 
-
-MarkP-MacBook-Pro:motionplanning mark$ python motion_planner.py --dev
-2017-02-20 18:21:32,355 - INFO - Running motion_planner.py
-Running dev code block
-Loading config file from stage4.pickle
-Loading unreachables from unreachables.pickle
-2017-02-20 18:25:37,333 - INFO - Total number of reachable states:       2498840
-2017-02-20 18:25:44,046 - INFO - Num stage1 paths :   130239
-2017-02-20 18:25:44,046 - INFO - Num stage2 paths :  1413357
-2017-02-20 18:25:44,046 - INFO - Num stage3 paths :   797128
-2017-02-20 18:25:44,046 - INFO - Num stage4 paths :   192883
-2017-02-20 18:25:46,423 - INFO - Num stage1 / lh  :   127000
-2017-02-20 18:25:46,423 - INFO - Num stage1 / rh  :     3239
-2017-02-20 18:25:50,197 - INFO - Num stage2 / lh  :   651182
-2017-02-20 18:25:50,197 - INFO - Num stage2 / rh  :   762175
-2017-02-20 18:25:53,092 - INFO - Num stage3 / lh  :   797128
-2017-02-20 18:25:53,092 - INFO - Num stage3 / rh  :        0
-2017-02-20 18:25:55,902 - INFO - Num stage4 / fwd :     1832
-2017-02-20 18:25:55,902 - INFO - Num stage4 / rev :   191051
-2017-02-20 18:25:57,336 - INFO - Number of states having a path:         2533607
-2017-02-20 18:25:57,336 - INFO - Number of these that are unreachable:         0    (Should be 0)
-2017-02-20 18:25:59,619 - INFO - Number reachable states lacking path:      7977
-2017-02-20 18:25:59,619 - INFO - Percent reachable states having path:      99.7
-elapsed 4.5
-
-
-
-
 Appendix
 http://ompl.kavrakilab.org/OMPL_Primer.pdf
 
