@@ -52,39 +52,24 @@ This can be viewed as a simplified form of a state lattice based planner using a
 
 
 Figure 0. Top view of one half of an airship. The red line corresponds to the lift and peg nearest the Alliance Station.  The blue lines correspond to the pegs on the other two lifts. The black diagonal lines between the pegs are the dividers.
-
-
-
-
+![Figure 0. Top view of one half of an airship.](https://github.com/pluteski/first2017mp/blob/master/images/top_view_airship.png)
 
 Figure 1. Circular arc paths discovered by the first stage planner.  Blue rectangle is outline of the robot.  Red line is the goal peg. Diagonal line is the divider. Upper border is the Alliance Station. 
-
-
+![Figure 1. Circular arc paths discovered by the first stage planner.](https://github.com/pluteski/first2017mp/blob/master/images/nested_arcs.png)
 
 Figure 2. Sample of paths discovered by stage 1 planner, all following a single arc.
-
-
-
+![Figure 2. Sample of paths discovered by stage 1 planner, all following a single arc.](https://github.com/pluteski/first2017mp/blob/master/images/example_stage1_arc.png)
 
 Figure 3: fleur-de-lis pattern used in stage 2 planner. A robot near a first stage plan (depicted by the gold arrow) but pointing up, east, or south can smoothly join the direct path to goal found in stage 1 by using a right hand turn (the red path).  Ones lying below the first stage path and pointing down, east, or north can join it using a left turn (the blue path).
-
-
-
-
+![Figure 3: fleur-de-lis pattern used in stage 2 planner.](https://github.com/pluteski/first2017mp/blob/master/images/stage2_fleur_de_lis.png)
 
 Figure 4a: example of an unreachable state due to collision with field wall.
-
-
+![Figure 4a: example of an unreachable state due to collision with field wall.](https://github.com/pluteski/first2017mp/blob/master/images/collision_wall.png)
 
 Figure 4b.  Example of unreachable state due to collision with divider.
+![Figure 4b.  Example of unreachable state due to collision with divider.](https://github.com/pluteski/first2017mp/blob/master/images/collision_divider.png)
 
-
-
-
-
-
-Figure 4.  Sample of stage1 states take from a planning run. Each of these states gives a path along the shortest distance circular arc leading directly towards the goal.
-
+Figure 4.  Sample of stage1 states taken from a planning run. Each of these states gives a path along the shortest distance circular arc leading directly towards the goal.
 
 
 
