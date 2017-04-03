@@ -1,5 +1,7 @@
 We studied other approaches before settling on the one used here. Several of these are implemented in the python library [http://ompl.kavrakilab.org/OMPL_Primer.pdf](http://ompl.kavrakilab.org/OMPL_Primer.pdf). 
 
+[Real-time motion planning methods for autonomous on-road driving: State-of-the-art and future research directions, 2015](http://www.sciencedirect.com/science/article/pii/S0968090X15003447) surveys approaches used in autonomous vehicles and nicely illustrates the underlying planning approaches.
+
 See also [http://www.kavrakilab.org/robotics](http://www.kavrakilab.org/robotics) for additional tutorial treatments, particularly [From High-Level Tasks to Motion Planning](http://www.kavrakilab.org/publications/plaku2008from-high-level-tasks.pdf). 
 
 Most of the most advanced approaches we found that are actually used in car-like autonomous vehicles rely on real-time motion-planning, which was out of scope for this first-year robotics team. We decided to delve into a so-called "single-query" approach that precalculates a lookup table in advance instead.  This was more likely to be something that could actually be integrated into the final competition robot, and in the case that that was not possible the simulations would be informative to driving strategy. 
@@ -74,9 +76,6 @@ The configuration space is augmented with new parameters necessary to express th
 “It is typical for sampling-based planners to spend more than 90% of their computation performing forward propagation” [3]. 
 
 KPIECE is a tree-based algorithm specifically designed for use with physics-based simulation. It reduces runtime and memory requirements by making better use of information collected during the planning process to decrease the amount of forward propagation the algorithm needs.
-
-# Hybrid
-[This article](http://www.sciencedirect.com/science/article/pii/S0968090X15003447) gives a clear succinct overview of hybrid approaches and explains state lattice-based planning fairly well at a conceptual level.
 
 # See also: Q learning
 We investigated Q learning, however a cursory analysis of the state configuration space size indicated that this would computationally intractable for this problem statement given available computing resources.
