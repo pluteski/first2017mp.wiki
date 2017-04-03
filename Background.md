@@ -115,7 +115,7 @@ Note use of reverse to back away from the wall. Also note the path near goal tha
 The application can be comfortably run on a machine having eight gigabytes of memory. 
 
 # Summary of results
-The planner is able to cover 99.7% of the state space using combinations of circular arcs, quickturns, and straightline maneuvers, including reverse direction.  
+The planner is able to cover 99.6% of the state space using combinations of circular arcs, quickturns, and straightline maneuvers, including reverse direction.  
 
 # Lookup Table Size
 The size of the configuration space is the number of grids in the discretized x,y plane times the number of angles in the discretized circle. Suppose the virtual playing field is 10’ x 10’, discretized into 1” square cells, and the bearing (the angle measured in degrees relative to the optimal goal configuration) is discretized into 60 allowable values.  
@@ -130,7 +130,7 @@ Each row contains:
 * Key: x, y, heading (2 short ints, 1 int) = 4 bytes
 * Path: 
   * Turn type : char = 1 byte
-  * Four turn types: lh, rh, straightline, quickturn.
+      * Four turn types: lh, rh, straightline, quickturn.
   * r : turning radius (2 byte float)
   * rotation : for quickturn (2 bytes)
   * Key : key of next waypoint = 4 bytes
