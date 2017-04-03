@@ -28,25 +28,25 @@ This can be viewed as a simplified form of a state lattice based planner using a
 1. First stage backwards planner connects goal states with all other states that can be achieved in a single constant curvature path.
 1. Second stage backwards planner uses space-filling arcs to create tributaries of shorter paths that feed into the paths discovered in stage 1.
 1. Mask obstacles and unreachable states.
-   1. 45% states were found to be unreachable
-   1. This reduced the time required to run stage 1 planner by 60% 
-   1. This also reduced table size by 45%
+   * 45% states were found to be unreachable
+   * This reduced the time required to run stage 1 planner by 60% 
+   * This also reduced table size by 45%
 1. Implemented the second state planner 
-   1. Second stage is able to find paths for 60% of the reachable states. 
+   * Second stage is able to find paths for 60% of the reachable states. 
 1. Implemented third stage forward planner using quickturn
-   1. This stage is able to find paths for 80% of the remaining 40% of unsolved states.
-   1. This brings the total coverage to 94%
+   * This stage is able to find paths for 80% of the remaining 40% of unsolved states.
+   * This brings the total coverage to 94%
 1. Run path validity checker over all paths in table
-   1. Avg error is within a few inches over all paths, and less than an inch for paths less than 5’ from goal.
+   * Avg error is within a few inches over all paths, and less than an inch for paths less than 5’ from goal.
 1. Ensure that every path leads to a goal stage
 1. Implemented fourth stage forwards planner to handle remaining tight spots
-   1. This stage handles cases where the robot is nose against an obstacle.  It backs up or drives forwards in a straight line until it encounters a previously filled state. 
-   1. This brings total coverage to 99.6%
+   * This stage handles cases where the robot is nose against an obstacle.  It backs up or drives forwards in a straight line until it encounters a previously filled state. 
+   * This brings total coverage to 99.6%
 1. Configure planner to robot and playing field specifications
-   1. Set collision map and goal state to cad specs
-   1. Moved robot origin from nose to robot center (TBD)
+   * Set collision map and goal state to cad specs
+   * Moved robot origin from nose to robot center (TBD)
 1. Create iPython notebooks for simulating planner stages and visualizing results.
-   1. Collision map
+   * Collision map
 1. Reran planner for the side peg 
 
 
