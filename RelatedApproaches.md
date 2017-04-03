@@ -1,15 +1,12 @@
-We studied other approaches before settling on the one used here. Several of these are implemented in the python library [http://ompl.kavrakilab.org/OMPL_Primer.pdf](http://ompl.kavrakilab.org/OMPL_Primer.pdf). Others are surveyed in [http://www.kavrakilab.org/robotics/kpiece.html](http://www.kavrakilab.org/robotics/kpiece.html), a tutorial treatment with intuitive visuals.
+We studied other approaches before settling on the one used here. Several of these are implemented in the python library [http://ompl.kavrakilab.org/OMPL_Primer.pdf](http://ompl.kavrakilab.org/OMPL_Primer.pdf). 
+
+See also [http://www.kavrakilab.org/robotics](http://www.kavrakilab.org/robotics) for additional tutorial treatments, particularly [From High-Level Tasks to Motion Planning](http://www.kavrakilab.org/publications/plaku2008from-high-level-tasks.pdf). 
 
 Most of the most advanced approaches we found that are actually used in car-like autonomous vehicles require real-time motion-planning, which was out of scope for this first-year robotics team. We decided to delve into a so-called "single-query" approach that precalculates a lookup table in advance instead.  This was more likely to be something that could actually be integrated into the final competition robot, and in the case that that was not possible the simulations would be informative to driving strategy. 
 
 # Probabilistic Roadmaps (PRM) and Rapidly Exploring Random Trees (RRT)
 These are more suitable for single-query application but still instructive because some of the same concepts are involved during planning and optimization stages.
 
-From High-Level Tasks to Motion Planning
-
-[1] [http://www.kavrakilab.org/publications/plaku2008from-high-level-tasks.pdf](http://www.kavrakilab.org/publications/plaku2008from-high-level-tasks.pdf)
-[2] [http://ompl.kavrakilab.org/planners.html](http://ompl.kavrakilab.org/planners.html)
-[3] [http://www.kavrakilab.org/robotics/kpiece.html](http://www.kavrakilab.org/robotics/kpiece.html) : tutorial with some intuitive visuals
 
 Motion planners generally fall into two types: geometric and control-based. 
 Geometric planners only accounts for the geometric and kinematic constraints of the system. It is assumed that any feasible path can be turned into a dynamically feasible trajectory. [2]
