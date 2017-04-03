@@ -10,7 +10,9 @@ The first stage of the planner begins at a goal state given by (x,y,h) correspon
 * radius : turning radius of the turn
 * distance : the length of the circular arc that connects (x',y',h') with the goal (x,y,h)
 
-This is repeated for many radii r over one turn type (say, right hand), and then is repeated again over the other turn type (left hand). If a state (x',y',h') is encountered that has been solved previously, it will be overwritten with a new solution if the distance can be improved.  
+This is repeated for many radii r over one turn type (say, right hand), and then is repeated again over the other turn type (left hand). 
+
+That this is an optimizing planner. If a better path is found, it is used.  If a state (x',y',h') is encountered that has been solved previously, it will be overwritten with a new solution, if and only if the distance can be improved. 
 
 This is repeated again for several small perturbations of (x,y,h), because the robot can be slightly off to either side of the peg and still be able to easily deposit the gear on the peg.  Likewise, the robot can be oriented at an angle that is slightly off from perpendicular to the peg. 
 
@@ -24,12 +26,15 @@ The second stage performs a similar backwards planning exploration as the first 
 
 Again, as a backwards planner this is simulating what would happen if the robot backed away from each (x',y',h') solved in stage 1, using either a left-handed turn of radius 15, or a right-handed turn of radius 15, traveling backwards along 50% of the arc length.  
 
-Stage 2 needs to save a couple more fields in its table entry (x'',y'',h'').  One is the (x',y',h') of its goal state.  The other is the total distance to the primary goal (x,y,h).  The primary goal (
+Stage 2 needs to save a couple more fields in its table entry (x'',y'',h'').  One is the (x',y',h') of its goal state.  The other is the total distance to the primary goal (x,y,h).  The primary goal (x,y,h) is the target of the stage 1 path that is stored at (x',y',h'). The total distance is the sum of the distance traveled by the stage 2 path and the stage 1 path.
 
 If the stage 2 planner encounters a state for which there is already a stage 1 path to goal, it is never overwritten.  If it encounters a state for which there is already a stage 2 path to goal, it will overwrite it with the newly discovered path only if the new total distance to goal is less than the previous distance to goal.
 
-When stage 2 is completed, we end up with a solution for 80% of the states, leaving 20% of the remaining states as yet unsolved. This could be improved somewhat by increasing the number of radii used in each stage; instead, we opt for a stage 3.
+Stage 2 is able to solve another 80% of the states in this way, such that when it finishes, we end up with a solution for 84% of the states, leaving 26% of the states as yet unsolved. This could be improved somewhat by increasing the number of radii used in each stage; instead, we opted for a stage 3 using an even simpler maneuver. 
 
-Stage 3 is actually a forwards planner, because it is starting from an unsolved configuration state, and looking for one nearby that has a solution that it can follow into the goal. It turns out that at this point in the planning process, a large portion of the (x,y) locations have already been visited, but there are many (x,y,h) yet unsolved.  Stage 3 exploits this fact.  At a given (x',y'), the stage 3 forwards planner looks for all entries in the current table 
+Stage 3 is actually a forwards planner, because it is starting from an unsolved configuration state, and looking for one nearby that has a solution that it can follow into the goal. It turns out that at this point in the planning process, a large portion of the (x,y) locations have already been visited, but there are many (x,y,h) yet unsolved.  Stage 3 exploits this fact.  At a given (x'',y'',h''), the stage 3 forwards planner looks for all entries in the current table (x,y,h) having (x,y)=(x'',y'',h'').  Because the table only contains entries for solved states, this means that there is a path to goal at (x,y,h).  Because (x,y)=(x'',y''), this also means that the robot can reach the solved state by performing a quickturn.  There might be many possible solutions (x'',y'',h) for various values of h.  We could optimize this step by choosing the one requiring the smallest amount of quickturn rotation, or by choosing the one having the smallest total distance to the primary goal.  Quickturns are not difficult to perform accurately. We opted to optimize on total distance to primary goal.
+
+Once stage 3 is completed the planner typically has solved over 98% of the states.  This leaves less than 2% of the reachable states yet to be solved. 
+
 
 
