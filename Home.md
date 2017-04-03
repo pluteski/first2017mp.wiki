@@ -6,7 +6,9 @@ Welcome to the first2017mp wiki!
 # Origin Story
 This began as an exploratory motion planning problem posed by [Valkyrie Robotics](http://valkyrierobotics.com/), a [FIRST Robotics](https://www.firstinspires.org/) team, for the 2017 competition.
 
-The challenge is to automatically find a path to goal from any position and heading within striking distance of the goal. 
+See for example this [robot cam view](https://www.youtube.com/watch?v=qnRytiFeSoM) of a gear handling robot.
+
+The challenge is to automatically find a path to goal from an arbitrary position and heading within striking distance of the goal. 
 
 Then the robot could provide driver assist by moving itself towards the goal along an efficient trajectory unless overridden by the driver or bumped off its trajectory by collision with a moving obstacle.
 
