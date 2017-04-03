@@ -1,11 +1,22 @@
 # **FIRST 2017 Motion Planning** for go to goal driver assist
 
 ## Findings
-This research project explored means of pre-calculating the motion planning task related to placing a peg once in sight of the reflector strips, storing the trajectories in a lookup table to be queried at run time.  Simulations showed that this motion planning task can be achieved in almost every case by a combination of circular arcs, quickturns, and straightline reverse maneuvers.  These maneuvers could probably be calculated in real-time, a la A Path Following a Circular Arc. 
+This research project explored means of pre-calculating the motion planning task related to placing a peg once the goal was in view of the robot vision system. The vision system was able to determine position relative to the goal based on reflector strips situated on either side of the goal. 
 
+The approach explored here involved precalculating the trajectories and storing them in a lookup table to be queried at run time.  Simulations showed that this motion planning task could be achieved by a combination of circular arcs, quickturns, and straightline reverse maneuvers for over 99.6% of the initial positions.  
+
+## Alternative Approaches
+These maneuvers could probably be calculated in real-time, a la [A Path Following a Circular Arc](http://rossum.sourceforge.net/papers/CalculationsForRobotics/CirclePath.htm). With a bit more effort and computing power one could implement [A Path Based on Third-Degree Polynomials](http://rossum.sourceforge.net/papers/CalculationsForRobotics/CubicPath.htm). However, our first year team did not have the necessary resources to attempt real-time motion-planning based on even this basic approach.
+
+## Motivation
 This was initially intended as a means of using a planner to discover optimized paths based on third-degree polynomials, but due to competing project priorities and the finding that quadratic curves were adequate ended up instead utilizing only circular arcs, quickturns, and straightline paths.  
 
-One could likely quickly calculate the circular path to a desired location and bearing in real-time (cf. A Path Following a Circular Arc).  A real-time calculation might confer some advantages over a table lookup. One possible advantage of using the precalculated planning approach explored here is that it provides the ability to comprehensively validate trajectories and optimize their path lengths in advance. The planning approach described in this document should be useful for validating a real-time approach in simulations.  It could also still be used as a fallback in case resources fail to materialize for coding a real-time approach.
+## Findings
+Although real-time calculation confers some advantages over a table lookup, some possible advantages of using the precalculated planning approach explored here are the following:
+* it provides the ability to comprehensively validate trajectories and optimize their path lengths in advance. 
+* it requires less on-board computing power.
+* it can be useful for validating a real-time approach in simulations.  
+* it can be used as a fallback system for a real-time approach.
 
 The remainder of this document will address the offline planning approach using a combination of backwards and forwards planning stages in a discretized setting.
 
