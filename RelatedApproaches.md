@@ -2,7 +2,7 @@ We studied other approaches before settling on the one used here. Several of the
 
 See also [http://www.kavrakilab.org/robotics](http://www.kavrakilab.org/robotics) for additional tutorial treatments, particularly [From High-Level Tasks to Motion Planning](http://www.kavrakilab.org/publications/plaku2008from-high-level-tasks.pdf). 
 
-Most of the most advanced approaches we found that are actually used in car-like autonomous vehicles require real-time motion-planning, which was out of scope for this first-year robotics team. We decided to delve into a so-called "single-query" approach that precalculates a lookup table in advance instead.  This was more likely to be something that could actually be integrated into the final competition robot, and in the case that that was not possible the simulations would be informative to driving strategy. 
+Most of the most advanced approaches we found that are actually used in car-like autonomous vehicles rely on real-time motion-planning, which was out of scope for this first-year robotics team. We decided to delve into a so-called "single-query" approach that precalculates a lookup table in advance instead.  This was more likely to be something that could actually be integrated into the final competition robot, and in the case that that was not possible the simulations would be informative to driving strategy. 
 
 Motion planners generally fall into two types: geometric and control-based. 
 
