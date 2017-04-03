@@ -1,0 +1,35 @@
+Planning is the process of computing several steps of a problem-solving procedure before executing. 
+
+Motion planning in our go-to-goal driver assist problem is a process of breaking down the desired movement task into discrete motions that navigate a route towards a goal state.  In our case the desired movement task is to move the robot from its current location and heading to a location very near a peg, ending up in an orientation that allow the robot to easily deposit the gear onto the peg. Motion planning can use both forward and backward search. Backwards planning is often infeasible in many motion planning problems due to combinatorial explosion of the search space.  However, we were able to reduce the search space to make it feasible to compute in reasonable time offline. The "state" we used is defined by (x,y,h), where (x,y) is the two-dimensional location, and h is the heading. 
+
+The state space is discretized into one inch cells, with the number of possible headings within each cell limited to 180.  (We experimented with 60 and 360 discretizations of the heading and found 180 to be optimal for our needs).
+
+The first stage of the planner begins at a goal state given by (x,y,h) corresponding to a (x,y) location near a peg with heading h that allows the robot to easily deposit the gear onto the corresponding peg. Then, the backwards planning algorithm simulates the effect of backing the robot away from the goal on a circular arc of radius r and having either a left-hand (counterclockwise forwards motion) or right-hand (corresponding to or clockwise forwards motion). In so doing the planner is exploring the solution space. While simulating this backwards motion away from the goal, the simulated robot encounters other states (x',y',h') on the playing field. For each (x',y',h') encountered, the planner stores an entry in a table.  This entry is stored with key (x',y',h'), and having the following entries:
+
+* turn type : circular left hand, circular right hand
+* radius : turning radius of the turn
+* distance : the length of the circular arc that connects (x',y',h') with the goal (x,y,h)
+
+This is repeated for many radii r over one turn type (say, right hand), and then is repeated again over the other turn type (left hand). If a state (x',y',h') is encountered that has been solved previously, it will be overwritten with a new solution if the distance can be improved.  
+
+This is repeated again for several small perturbations of (x,y,h), because the robot can be slightly off to either side of the peg and still be able to easily deposit the gear on the peg.  Likewise, the robot can be oriented at an angle that is slightly off from perpendicular to the peg. 
+
+The radii r that are explored range from the shortest turning radius of the vehicle (in our case half the width of the robot, or about 15 inches) to long turning radiuses that are essentially very slightly curved straight lines (e.g., a turning radius of 5000 inches). 
+
+A turning radius r=15 is the shortest turning radius that the robot can perform aside from a "quickturn" which is our term for a maneuver where the robot spins on its vertical axis, changing its heading without moving forwards or backwards from its (x,y) location.
+
+At the completion of stage 1, backwards planning using this approach finds single state solutions to between 3% and 4% of the states. 
+
+The second stage performs a similar backwards planning exploration as the first state, except that now instead of using the peg to determine the goal state, stage 2 explores backwards from each of the states that were solved in stage 1.  Also, instead of exploring a wide range of turning radii, stage 2 only uses a single turning radius r=15, which is the shortest turning radius that the robot can perform aside from a quickturn. It explores both left handed and right handed circular turns with this turning radius r=15.
+
+Again, as a backwards planner this is simulating what would happen if the robot backed away from each (x',y',h') solved in stage 1, using either a left-handed turn of radius 15, or a right-handed turn of radius 15, traveling backwards along 50% of the arc length.  
+
+Stage 2 needs to save a couple more fields in its table entry (x'',y'',h'').  One is the (x',y',h') of its goal state.  The other is the total distance to the primary goal (x,y,h).  The primary goal (
+
+If the stage 2 planner encounters a state for which there is already a stage 1 path to goal, it is never overwritten.  If it encounters a state for which there is already a stage 2 path to goal, it will overwrite it with the newly discovered path only if the new total distance to goal is less than the previous distance to goal.
+
+When stage 2 is completed, we end up with a solution for 80% of the states, leaving 20% of the remaining states as yet unsolved. This could be improved somewhat by increasing the number of radii used in each stage; instead, we opt for a stage 3.
+
+Stage 3 is actually a forwards planner, because it is starting from an unsolved configuration state, and looking for one nearby that has a solution that it can follow into the goal. It turns out that at this point in the planning process, a large portion of the (x,y) locations have already been visited, but there are many (x,y,h) yet unsolved.  Stage 3 exploits this fact.  At a given (x',y'), the stage 3 forwards planner looks for all entries in the current table 
+
+
