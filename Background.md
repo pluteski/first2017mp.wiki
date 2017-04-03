@@ -83,7 +83,7 @@ Each of these states gives a path along the shortest distance circular arc leadi
 Stage 2 paths use a tight turn to join a stage 1 path (stage 1 path not show here). The turn radius is selected to be 15”, which is the smallest radius turn where the wheels on one side are in the same location before and after the maneuver. 
 [https://github.com/pluteski/first2017mp/blob/master/images/stage2_flow.png](Figure 5.  Small sample of stage 2 paths from a training run.)
 
-## Figure 6. Another small sample of stage2 paths from a planning run.
+## Figure 6. Another sample of stage2 paths from a planning run.
 All of these paths use a tight right hand turn (15” radius) taking the robot to a point where there is already a left hand turn available from stage1 that takes robot directly to a goal orientation.
 ![Figure 6. Another small sample of stage2 paths](https://github.com/pluteski/first2017mp/blob/master/images/stage2_flow2.png)
 
@@ -94,23 +94,23 @@ Two fleur-de-lis tributaries discovered by stage2 planner lead into a stage1 pat
 ## Figure 8. Examples of stage 1 paths found by the planner. 
 ![Figure 8. Examples of stage 1 paths found by the planner. ](https://github.com/pluteski/first2017mp/blob/master/images/stage1_paths.png)
 
-## Figure 9. Examples of paths found by the planner having two stages. 
+## Figure 9. Examples of 2 stage paths found by the planner. 
 Some of the stage2 paths are 15” turns and the others are quick turns. A quick turn can be spotted by looking for an arrow that stays in the same location but swivels to a new heading.
 ![Figure 9. Examples of paths found by the planner having two stages. ](https://github.com/pluteski/first2017mp/blob/master/images/stage2_paths_2.png)
 
-## Figure 10. Examples of paths found by the planner having three stages.
+## Figure 10. Examples of 3 stage paths found by the planner.
 ![Figure 10. Examples of paths found by the planner having three stages.](https://github.com/pluteski/first2017mp/blob/master/images/stage3_paths.png)
 
-## Figure 11. Examples of four stage paths found by the planner. 
+## Figure 11. Examples of 4 stage paths found by the planner. 
 Note use of reverse to back away from the wall. Also note the path near goal that backs away from the goal to find a better path to goal.
 ![Figure 11. Examples of four stage paths found by the planner.](https://github.com/pluteski/first2017mp/blob/master/images/stage3_paths.png)
 
 
 # Compute time and memory
-Stage 1 takes about 7 hours.
-Stage 2 takes about 1 hour.
-Stage 3 takes about 45 minutes
-Stage 4 takes about 20 minutes
+1. Stage 1 takes about 7 hours.
+1. Stage 2 takes about 1 hour.
+1. Stage 3 takes about 45 minutes
+1. Stage 4 takes about 20 minutes
 
 The application can be comfortably run on a machine having eight gigabytes of memory. 
 
