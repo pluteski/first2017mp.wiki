@@ -102,8 +102,8 @@ All of these paths use a tight right hand turn (15” radius) taking the robot t
 Two fleur-de-lis tributaries discovered by stage2 planner lead into a stage1 path that connects directly to a primary goal. Each of the tributaries follows a 15” right and left turn respectively, leading into the stage1 path, thereafter following a left hand turn having radius 51.0” the remainder of the way to goal.
 ![Figure 7. Two fleur-de-lis tributaries discovered by stage2 planner lead into a stage1 path](https://github.com/pluteski/first2017mp/blob/master/images/stage2_paths.png)
 
-## Figure 8. Examples of stage 1 paths found by the planner. 
-![Figure 8. Examples of stage 1 paths found by the planner. ](https://github.com/pluteski/first2017mp/blob/master/images/stage1_paths.png)
+## Figure 8. Examples of single stage paths found by the planner. 
+![Figure 8. Examples of single stage paths found by the planner. ](https://github.com/pluteski/first2017mp/blob/master/images/stage1_paths.png)
 
 ## Figure 9. Examples of 2 stage paths found by the planner. 
 Some of the stage2 paths are 15” turns and the others are quick turns. A quick turn can be spotted by looking for an arrow that stays in the same location but swivels to a new heading.
@@ -114,7 +114,7 @@ Some of the stage2 paths are 15” turns and the others are quick turns. A quick
 
 ## Figure 11. Examples of 4 stage paths found by the planner. 
 Note use of reverse to back away from the wall. Also note the path near goal that backs away from the goal to find a better path to goal.
-![Figure 11. Examples of four stage paths found by the planner.](https://github.com/pluteski/first2017mp/blob/master/images/stage3_paths.png)
+![Figure 11. Examples of four stage paths found by the planner.](https://github.com/pluteski/first2017mp/blob/master/images/stage4_paths.png)
 
 
 # Compute time and memory
