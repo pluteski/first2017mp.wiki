@@ -8,3 +8,5 @@ As many FIRST robotics teams will attest, some designs don't make it into the co
 
 # About what happened in between
 See [first2017mp/wiki/Background](Background) for background, summary results, and pointers to additional visualizations and simulation results.
+
+See [first2017mp/wiki/RelatedApproaches](https://github.com/pluteski/first2017mp/wiki/RelatedApproaches) for approaches that are suitable for real-time motion-planning.
