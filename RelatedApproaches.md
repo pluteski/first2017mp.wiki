@@ -2,7 +2,7 @@ We studied other approaches before settling on the one used here. Several of the
 
 [Real-time motion planning methods for autonomous on-road driving: State-of-the-art and future research directions, 2015](http://www.sciencedirect.com/science/article/pii/S0968090X15003447) surveys approaches used in autonomous vehicles and nicely illustrates the underlying planning approaches.
 
-See also [http://www.kavrakilab.org/robotics](http://www.kavrakilab.org/robotics) for additional tutorial treatments, particularly [From High-Level Tasks to Motion Planning](http://www.kavrakilab.org/publications/plaku2008from-high-level-tasks.pdf). 
+Cf. [http://www.kavrakilab.org/robotics](http://www.kavrakilab.org/robotics) for additional tutorial treatments, particularly [From High-Level Tasks to Motion Planning](http://www.kavrakilab.org/publications/plaku2008from-high-level-tasks.pdf). 
 
 Most of the most advanced approaches we found that are actually used in car-like autonomous vehicles rely on real-time motion-planning, which was out of scope for this first-year robotics team. We decided to delve into a so-called "single-query" approach that precalculates a lookup table in advance instead.  This was more likely to be something that could actually be integrated into the final competition robot, and in the case that that was not possible the simulations would be informative to driving strategy. 
 
