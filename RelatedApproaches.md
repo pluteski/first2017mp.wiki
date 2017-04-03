@@ -8,13 +8,15 @@ Most of the most advanced approaches we found that are actually used in car-like
 
 Motion planners generally fall into two types: geometric and control-based. 
 
-**Geometric planners** only account for the geometric constraints of the system. It is assumed that any feasible path can be turned into a dynamically feasible trajectory [2].  Some geometric planners will also account for kinematic constraints. 
+A **geometric planner** only accounts for the geometric constraints of the system. It is assumed that any feasible path can be turned into a dynamically feasible trajectory [2]. Some geometric planners will also account for kinematic constraints.
 
 A **control-based planner** is suitable if the system under consideration is subject to differential constraints. To generate motions these planners rely on state propagation rather than simple interpolation [2].
 
-“ The overall objective is to enable robots to automatically plan the low-level motions needed to accomplish assigned high-level tasks.” [1]
+Quoting [1] :
 
-“Solution paths obtained in simulation by motion planners that do not take into account robot dynamics but consider only geometric models cannot be easily followed by the robot in the physical world. It is in general difficult and an open problem to design feedback controllers that can convert a geometric solution path into low-level hardware commands that enable the robot to follow the geometric path and thus accomplish the assigned task in the physical world.” [1]
+“ The overall objective is to enable robots to automatically plan the low-level motions needed to accomplish assigned high-level tasks.” 
+
+“Solution paths obtained in simulation by motion planners that do not take into account robot dynamics but consider only geometric models cannot be easily followed by the robot in the physical world. It is in general difficult and an open problem to design feedback controllers that can convert a geometric solution path into low-level hardware commands that enable the robot to follow the geometric path and thus accomplish the assigned task in the physical world.”
 
 It makes sense to integrate the two models somehow. Either the high-level and low-level models are integrated offline, so that the desired motion control trajectory (the sequence of motor control instructions) can be queried in real-time. Or, the robot needs to be able to convert a geometric trajectory into the sequence of motor control instructions. 
 
