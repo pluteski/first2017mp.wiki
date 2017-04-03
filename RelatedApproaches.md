@@ -62,7 +62,10 @@ The configuration space is augmented with new parameters necessary to express th
 KPIECE is a tree-based algorithm specifically designed for use with physics-based simulation. It reduces runtime and memory requirements by making better use of information collected during the planning process to decrease the amount of forward propagation the algorithm needs.
 
 # See also: Q learning
-We investigated Q learning, however a cursory analysis of the state configuration space size indicated that this would computationally intractable for this problem statement given available computing resources.
+We investigated Q learning. This approach was rejected after a cursory analysis of the state configuration space size indicated that this would computationally intractable for this problem statement given available computing resources.
+
+# See also: Flow path
+We also investigated using flow paths.  We rejected this approach because the lookup table size was estimated to be far too big for a car-like robot having up to 360 possible headings. This also requires an almost continuous awareness of the location and heading, which would have been nontrivial for this robot and playing field setup.
 
 
 # REFERENCES:
