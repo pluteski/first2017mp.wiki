@@ -8,9 +8,9 @@ Most of the most advanced approaches we found that are actually used in car-like
 
 Motion planners generally fall into two types: geometric and control-based. 
 
-**Geometric planners** only account for the geometric constraints of the system. It is assumed that any feasible path can be turned into a dynamically feasible trajectory. [2]  Some geometric planners will also account for kinematic constraints. 
+**Geometric planners** only account for the geometric constraints of the system. It is assumed that any feasible path can be turned into a dynamically feasible trajectory [2].  Some geometric planners will also account for kinematic constraints. 
 
-A **control-based planner** is suitable if the system under consideration is subject to differential constraints. To generate motions these planners rely on state propagation rather than simple interpolation. [2]
+A **control-based planner** is suitable if the system under consideration is subject to differential constraints. To generate motions these planners rely on state propagation rather than simple interpolation [2].
 
 “ The overall objective is to enable robots to automatically plan the low-level motions needed to accomplish assigned high-level tasks.” [1]
 
@@ -45,7 +45,7 @@ These are space-filling trees that rapidly find a path to goal while avoiding ob
 See for example : http://ompl.kavrakilab.org/planners.html#control_planners
 
 # Control-based Models
-Solution paths obtained by motion-planning methods that solve the generalized mover’s problem may not be easily executed by the robot in the physical world. [1] 
+Solution paths obtained by motion-planning methods that solve the generalized mover’s problem may not be easily executed by the robot in the physical world [1].
 
 We shall assume that motions of our robot are governed by dynamics that impose constraints on curvature.  This simplifies matters by ignoring velocity and acceleration.  
 
