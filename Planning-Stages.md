@@ -41,6 +41,8 @@ The second stage performs a similar backwards planning exploration as the first 
 
 Again, as a backwards planner this is simulating what would happen if the robot backed away from each (x',y',h') solved in stage 1, using either a left-handed turn of radius 15, or a right-handed turn of radius 15, traveling backwards along 50% of the arc length.  
 
+I call these fleur-de-lis turns, because the stage 2 paths explored along a single stage 2 path resemble a fleur-de-lis pattern.
+
 Stage 2 needs to save a couple more fields in its table entry (x'',y'',h'').  One is the (x',y',h') of its goal state.  The other is the total distance to the primary goal (x,y,h).  The primary goal (x,y,h) is the target of the stage 1 path that is stored at (x',y',h'). The total distance is the sum of the distance traveled by the stage 2 path and the stage 1 path.
 
 If the stage 2 planner encounters a state for which there is already a stage 1 path to goal, it is never overwritten.  If it encounters a state for which there is already a stage 2 path to goal, it will overwrite it with the newly discovered path only if the new total distance to goal is less than the previous distance to goal.
@@ -55,10 +57,26 @@ At a given (x'',y'',h''), the stage 3 forwards planner looks for all entries in 
 Once stage 3 is completed the planner typically has solved over 98% of the states.  This leaves less than 2% of the reachable states yet to be solved. 
 
 ## Stage 4 forwards planner
-Stage 4 exploits a property of the remaining reachable states. Typically there will be a solved state that can be accessed simply by backing up or driving forwards.  This is especially suitable for handling states where the (x,y) location is up against an obstacle and the heading h is such that the state was not reached by the previous three stages. Stage 4 is also a forwards planner. It examines each of the reachable states that remain to be solved, performing a Bresenham line search in the backwards direction but along the same heading until an obstacle is encountered, tallying all of the solved states it encounters along the way.  It performs the same operation for the forwards direction.  Then, it selects the solved state having the best total distance to primary goal. This straight line maneuver is stored as the stage 4 path.
+Stage 4 exploits a property of the remaining reachable states. Typically there will be a solved state that can be accessed simply by moving in reverse or driving forwards.  This is especially suitable for handling states where the robot is up against an obstacle.  The heading and location (x,y,h) is such that the state was not reached by the previous three stages, and is typically such that it would be unreachable by the previous stages even if they utilized a more granular search strategy. 
+
+Stage 4 is also a forwards planner. It examines each of the reachable states that remain to be solved. It performs a Bresenham line search in the backwards direction but along the same heading until an obstacle is encountered, tallying all of the solved states it encounters along the way.  It performs the same operation for the forwards direction.  Then, it selects the solved state having the best total distance to primary goal. This straight line maneuver is stored as the stage 4 path.
 
 At completion of stage 4, typically over 99.6% of the reachable states have an entry in the solution table. The remaining states are typically ones where the robot is in a configuration that does not collide with an obstacle but would be impossible to reach using normal kinematics attainable by the expected driving behavior.
 
+## Result
+The end result is a lookup table containing an entry for almost all of the states that the robot is likely to encounter within striking distance of a goal, each entry providing a trajectory of up to four maneuvers:
+
+1. circular arc 
+   * left hand or right hand turn with radius r ranging from 15 to 5000 inches
+2. circular arc
+   * left hand or right hand turn with radius 15
+3. quickturn
+   * rotation R, remaining at the same location (x,y)
+4. straight line maneuver
+   * from (x,y,h), moving a distance along the same heading h but to a different (x',y')
+   * forwards or reverse
+
+The trajectory for an initial state (x',y',h') gives a short route to the primary goal (x,y,h). If the trajectory has four maneuvers, the fourth stage maneuver (the straight line maneuver) would be executed first, then the quickturn, then the fleur-de-lis turn, then the circular arc into goal.
 
 
 
