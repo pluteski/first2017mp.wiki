@@ -5,6 +5,8 @@ This research project explored means of pre-calculating the motion planning task
 
 The approach explored here involved precalculating the trajectories and storing them in a lookup table to be queried at run time.  Simulations showed that this motion planning task could be achieved by a combination of circular arcs, quickturns, and straightline reverse maneuvers for over 99.6% of the initial positions.  
 
+![Figure 00. Examples of paths found by the planner.](https://github.com/pluteski/first2017mp/blob/master/images/stage3_paths.png)
+
 ## Alternative Approaches
 These maneuvers could be calculated in real-time, a la [A Path Following a Circular Arc](http://rossum.sourceforge.net/papers/CalculationsForRobotics/CirclePath.htm). With a bit more coding effort and computing power one could implement [A Path Based on Third-Degree Polynomials](http://rossum.sourceforge.net/papers/CalculationsForRobotics/CubicPath.htm). More sophisticated approaches circa 2015 are surveyed nicely in [Real-time motion planning methods for autonomous on-road driving: State-of-the-art and future research directions](http://www.sciencedirect.com/science/article/pii/S0968090X15003447).
 
