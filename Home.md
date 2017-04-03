@@ -10,7 +10,7 @@ See for example this [robot cam view](https://www.youtube.com/watch?v=qnRytiFeSo
 
 The challenge is to automatically find a path to goal from an arbitrary position and heading within striking distance of the goal. 
 
-Then the robot could provide driver assist by moving itself towards the goal along an efficient trajectory unless overridden by the driver or bumped off its trajectory by collision with a moving obstacle.
+This could be used to provide driver assist by moving the robot towards the goal along an efficient trajectory unless overridden by the driver.
 
 
 # Ending
