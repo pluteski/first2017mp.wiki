@@ -80,8 +80,14 @@ The end result is a lookup table containing an entry for almost all of the state
 
 The trajectory for an initial state (x',y',h') gives a short route to the primary goal (x,y,h). If the trajectory has four maneuvers, the fourth stage maneuver (the straight line maneuver) would be executed first, then the quickturn, then the fleur-de-lis turn, then the circular arc into goal.
 
-See the code for further detail:
+For further detail on the algorithm see the code :
 https://github.com/pluteski/first2017mp/blob/master/motion_planner.py
 
+## Simulations
 
+The discretization unavoidably introduces error into the pathfinding, even before the errors introduced by real world considerations such as measurement error, motor control error, and collisions. The following iPython notebook simulates pathfinding accuracy.  
+
+https://github.com/pluteski/first2017mp/blob/master/test.ipynb
+
+It turns out that the closer one is to the goal, the better the accuracy, as expected. In practice the robot would deal with this by continually revising its path as it approaches the goal, re-evaluating its present location and heading when convenient to do so, and querying the lookup table for the revised location.
 
