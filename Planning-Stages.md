@@ -1,4 +1,5 @@
-# A multi-stage planner using backwards planning and forwards planning
+# Multi-stage planner 
+## Using backwards planning and forwards planning using only circular arcs, straight line, and quickturn maneuvers.
 
 ## Motion Planning
 Planning is the process of computing several steps of a problem-solving procedure before executing. 
