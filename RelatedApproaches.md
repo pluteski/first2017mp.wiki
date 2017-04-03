@@ -4,19 +4,17 @@ See also [http://www.kavrakilab.org/robotics](http://www.kavrakilab.org/robotics
 
 Most of the most advanced approaches we found that are actually used in car-like autonomous vehicles require real-time motion-planning, which was out of scope for this first-year robotics team. We decided to delve into a so-called "single-query" approach that precalculates a lookup table in advance instead.  This was more likely to be something that could actually be integrated into the final competition robot, and in the case that that was not possible the simulations would be informative to driving strategy. 
 
-# Probabilistic Roadmaps (PRM) and Rapidly Exploring Random Trees (RRT)
-These are more suitable for single-query application but still instructive because some of the same concepts are involved during planning and optimization stages.
-
-
 Motion planners generally fall into two types: geometric and control-based. 
+
 Geometric planners only accounts for the geometric and kinematic constraints of the system. It is assumed that any feasible path can be turned into a dynamically feasible trajectory. [2]
+
 A control-based planner is suitable if the system under consideration is subject to differential constraints. These planners rely on state propagation rather than simple interpolation to generate motions. [2]
 
 “ The overall objective is to enable robots to automatically plan the low-level motions needed to accomplish assigned high-level tasks.” [1]
 
 “Solution paths obtained in simulation by motion planners that do not take into account robot dynamics but consider only geometric models cannot be easily followed by the robot in the physical world. It is in general difficult and an open problem to design feedback controllers that can convert a geometric solution path into low-level hardware commands that enable the robot to follow the geometric path and thus accomplish the assigned task in the physical world.” [1]
 
-Aside : It makes sense to integrate the two models somehow. It seems to me that this will need to be done at some point.  Either the high-level and low-level models are integrated offline, so that the desired motion control trajectory (the sequence of motor control instructions) can be queried in real-time. Or, the robot will need to be able to convert a geometric trajectory into the sequence of motor control instructions. 
+It makes sense to integrate the two models somehow. Either the high-level and low-level models are integrated offline, so that the desired motion control trajectory (the sequence of motor control instructions) can be queried in real-time. Or, the robot needs to be able to convert a geometric trajectory into the sequence of motor control instructions. 
 
 In the first stage, motion planning takes place in the simplified high-level and discrete geometric model. In the second layer, motion planning is based on the full low-level model of the robot and the physical world. The high-level discrete planning in the first layer guides the low-level motion planning in the second layer during the search for a solution, greatly reducing the search space and making it more feasible to utilize a control-based planning planner.
 
@@ -44,7 +42,9 @@ The third solution is to provide a function which for any value of (x,y,θ) give
 # Geometric models
 The two geometric models that seem to be most popular in actual use are PRM and RRT.  The RRT seems to be favored where a path needs to be calculated in real-time.  The PRM seems to be favored for storing trajectories in a model that can be queried quickly. 
 
-# Probabilistic Roadmap (PRM)
+These are more suitable for single-query application but still instructive because some of the same concepts are involved during planning and optimization stages.
+
+## Probabilistic Roadmap (PRM)
 The PRM is suitable for multi-query planning: build a roadmap of the entire environment that can be used for multiple queries.  The roadmap can be precalculated offline and then referenced for real-time motion planning. 
 
 This approach decouples collision checking and planning, by “first sampling the configuration space. Each sample corresponds to a possible placement of the robot in the workspace. If the placement does not result in a collision, then the sample is considered valid and it is added to the roadmap.” [1]  This sample can be based on a simple uniform distribution.
@@ -53,12 +53,12 @@ During a second step, neighboring roadmap samples are connected via simple paths
 
 Finally, for each initial configuration the motion-planning problem is then solved by using graph search to find a path between the initial and goal configurations. 
 
-The RRT and EST
+## The RRT and EST
 These are space-filling trees that rapidly find a path to goal while avoiding obstacles. The rapidly exploring random tree (RRT) “pulls” the tree toward the unexplored parts of the configuration space by extending the tree toward random samples. The expansive space tree (EST) “pushes” the tree to unexplored parts of the configuration space by sampling points away from densely sampled areas. RRT and EST can be combined with PRM and are useful for control-based planning, even if dynamic pathfinding isn’t required, because these make PRM much more efficient.
 
 See for example : http://ompl.kavrakilab.org/planners.html#control_planners
 
-Control-based Models
+# Control-based Models
 Solution paths obtained by motion-planning methods that solve the generalized mover’s problem may not be easily executed by the robot in the physical world. [1] 
 
 We shall assume that motions of our robot are governed by dynamics that impose constraints on curvature.  This simplifies matters by ignoring velocity and acceleration.  
@@ -73,10 +73,8 @@ The configuration space is augmented with new parameters necessary to express th
 
 KPIECE is a tree-based algorithm specifically designed for use with physics-based simulation. It reduces runtime and memory requirements by making better use of information collected during the planning process to decrease the amount of forward propagation the algorithm needs.
 
-
 # Hybrid
 [This article](http://www.sciencedirect.com/science/article/pii/S0968090X15003447) gives a clear succinct overview of hybrid approaches and explains state lattice-based planning fairly well at a conceptual level.
-
 
 # See also: Q learning
 We investigated Q learning, however a cursory analysis of the state configuration space size indicated that this would computationally intractable for this problem statement given available computing resources.
