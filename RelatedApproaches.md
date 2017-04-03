@@ -24,7 +24,7 @@ In the first stage, motion planning takes place in the simplified high-level and
 # Problem statement
 To simplify the problem we consider the two-dimensional go-to-goal objective of moving the robot from an arbitrary position on the field to a goal in a configuration that allows it to easily deposit the gear on the peg.  Given an x,y coordinate, with some bearing θ , where the goal is placed at coordinate x=0, y=0, provide a trajectory that moves the bot to a configuration (x,y,θ) that lies within some predefined range of locations and angles. For now let θ=0 be defined as the angle where the bot is facing the peg head on.
 
-Further, the configuration space, including obstacles are fixed.  This means that this assumes that other than the fixed obstacles (walls, goal dividers) there is a clear path towards goal.  
+Further, the configuration space, including obstacles are fixed.  This means that this assumes that other than the fixed obstacles (walls, goal dividers) there is a clear path towards goal, or, that the path can be recalculated on the fly after colliding with moving obstacles such as stray objects (balls, gears) or other robots.  
 
 # Geometric models
 The two geometric models that seem to be most popular in actual use are PRM and RRT.  The RRT seems to be favored where a path needs to be calculated in real-time.  The PRM seems to be favored for storing trajectories in a model that can be queried quickly. 
