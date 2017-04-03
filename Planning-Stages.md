@@ -1,6 +1,9 @@
 # Multi-stage planner 
 ## Using backwards planning and forwards planning using only circular arcs, straight line, and quickturn maneuvers.
 
+### Sample trajectories found by the planner:
+https://github.com/pluteski/first2017mp/blob/master/sample_trajectories.ipynb
+
 ## Motion Planning
 Planning is the process of computing several steps of a problem-solving procedure before executing. 
 
