@@ -4,11 +4,15 @@ Motion planning in our go-to-goal driver assist problem is a process of breaking
 
 The state space is discretized into one inch cells, with the number of possible headings within each cell limited to 180.  (We experimented with 60 and 360 discretizations of the heading and found 180 to be optimal for our needs).
 
+The first step before beginning the planning process is to load a collision mask. This is a set of states (x,y) for which there is a fixed obstacle such as a wall or divider. We also calculate the set of theoretically reachable states, comprised of states (x,y,h) for which the robot does not intersect with the collision mask.
+
 The first stage of the planner begins at a goal state given by (x,y,h) corresponding to a (x,y) location near a peg with heading h that allows the robot to easily deposit the gear onto the corresponding peg. Then, the backwards planning algorithm simulates the effect of backing the robot away from the goal on a circular arc of radius r and having either a left-hand (counterclockwise forwards motion) or right-hand (corresponding to or clockwise forwards motion). In so doing the planner is exploring the solution space. While simulating this backwards motion away from the goal, the simulated robot encounters other states (x',y',h') on the playing field. For each (x',y',h') encountered, the planner stores an entry in a table.  This entry is stored with key (x',y',h'), and having the following entries:
 
 * turn type : circular left hand, circular right hand
 * radius : turning radius of the turn
 * distance : the length of the circular arc that connects (x',y',h') with the goal (x,y,h)
+
+If the planner encounters a collision with a fixed obstacle, it halts its search along the current arc.
 
 This is repeated for many radii r over one turn type (say, right hand), and then is repeated again over the other turn type (left hand). 
 
@@ -32,9 +36,11 @@ If the stage 2 planner encounters a state for which there is already a stage 1 p
 
 Stage 2 is able to solve another 80% of the states in this way, such that when it finishes, we end up with a solution for 84% of the states, leaving 26% of the states as yet unsolved. This could be improved somewhat by increasing the number of radii used in each stage; instead, we opted for a stage 3 using an even simpler maneuver. 
 
-Stage 3 is actually a forwards planner, because it is starting from an unsolved configuration state, and looking for one nearby that has a solution that it can follow into the goal. It turns out that at this point in the planning process, a large portion of the (x,y) locations have already been visited, but there are many (x,y,h) yet unsolved.  Stage 3 exploits this fact.  At a given (x'',y'',h''), the stage 3 forwards planner looks for all entries in the current table (x,y,h) having (x,y)=(x'',y'',h'').  Because the table only contains entries for solved states, this means that there is a path to goal at (x,y,h).  Because (x,y)=(x'',y''), this also means that the robot can reach the solved state by performing a quickturn.  There might be many possible solutions (x'',y'',h) for various values of h.  We could optimize this step by choosing the one requiring the smallest amount of quickturn rotation, or by choosing the one having the smallest total distance to the primary goal.  Quickturns are not difficult to perform accurately. We opted to optimize on total distance to primary goal.
+Stage 3 is actually a forwards planner, because it is starting from an unsolved configuration state, and looking for one nearby that has a solution that it can follow into the goal. It turns out that at this point in the planning process, a large portion of the reachable (x,y) locations have already been visited, but there are many (x,y,h) yet unsolved.  Stage 3 exploits this fact.  
+
+At a given (x'',y'',h''), the stage 3 forwards planner looks for all entries in the current table (x,y,h) having (x,y)=(x'',y'',h'').  Because the table only contains entries for solved states, this means that there is a path to goal at (x,y,h).  Because (x,y)=(x'',y''), this also means that the robot can reach the solved state by performing a quickturn.  There might be many possible solutions (x'',y'',h) for various values of h.  We could optimize this step by choosing the one requiring the smallest amount of quickturn rotation, or by choosing the one having the smallest total distance to the primary goal.  Quickturns are not difficult to perform accurately. We opted to optimize on total distance to primary goal.
 
 Once stage 3 is completed the planner typically has solved over 98% of the states.  This leaves less than 2% of the reachable states yet to be solved. 
 
-
+Stage 4 exploits a property of the remaining reachable states. Typically there will be a solved state that can be accessed simply by backing up or driving forwards.  This is especially suitable for handling states where the (x,y) location is up against an obstacle and the heading h is such that the state was not reached by the previous three stages. Stage 4 is also a forwards planner, because it looks at the reachable states that remain to be solved, and does a line search 
 
