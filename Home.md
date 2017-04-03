@@ -5,7 +5,7 @@ This began as an exploratory motion planning problem posed by [Valkyrie Robotics
 
 The challenge is to automatically find a path to goal from any position and heading within striking distance of the goal. 
 
-Then the robot could provide driver assist by moving itself towards the goal along an efficient trajectory unless overridden by the driver.
+Then the robot could provide driver assist by moving itself towards the goal along an efficient trajectory unless overridden by the driver or bumped off its trajectory by collision with a moving obstacle.
 
 
 # Ending
