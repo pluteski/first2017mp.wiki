@@ -42,5 +42,11 @@ At a given (x'',y'',h''), the stage 3 forwards planner looks for all entries in 
 
 Once stage 3 is completed the planner typically has solved over 98% of the states.  This leaves less than 2% of the reachable states yet to be solved. 
 
-Stage 4 exploits a property of the remaining reachable states. Typically there will be a solved state that can be accessed simply by backing up or driving forwards.  This is especially suitable for handling states where the (x,y) location is up against an obstacle and the heading h is such that the state was not reached by the previous three stages. Stage 4 is also a forwards planner, because it looks at the reachable states that remain to be solved, and does a line search 
+Stage 4 exploits a property of the remaining reachable states. Typically there will be a solved state that can be accessed simply by backing up or driving forwards.  This is especially suitable for handling states where the (x,y) location is up against an obstacle and the heading h is such that the state was not reached by the previous three stages. Stage 4 is also a forwards planner. It examines each of the reachable states that remain to be solved, performing a Bresenham line search in the backwards direction but along the same heading until an obstacle is encountered, tallying all of the solved states it encounters along the way.  It performs the same operation for the forwards direction.  Then, it selects the solved state having the best total distance to primary goal. This straight line maneuver is stored as the stage 4 path.
+
+At completion of stage 4, typically over 99.6% of the reachable states have an entry in the solution table. The remaining states are typically ones where the robot is in a configuration that does not collide with an obstacle but would be impossible to reach using normal kinematics attainable by the expected driving behavior.
+
+
+
+
 
