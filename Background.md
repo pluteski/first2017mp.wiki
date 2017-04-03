@@ -71,8 +71,8 @@ This can be viewed as a simplified form of a state lattice based planner using a
 The red line corresponds to the lift and peg nearest the Alliance Station.  The blue lines correspond to the pegs on the other two lifts. The black diagonal lines between the pegs are the dividers.
 ![Figure 0. Top view of one half of an airship.](https://github.com/pluteski/first2017mp/blob/master/images/top_view_airship.png)
 
-## Figure 1. Circular arc paths discovered by the first stage planner.  
-Blue rectangle is outline of the robot.  Red line is the goal peg. Diagonal line is the divider. Upper border is the Alliance Station. 
+## Figure 1. Nested circular arcs  
+This visualization helped us to explore the idea behind this approach in the early investigative stages. The blue rectangle gives the outline of the robot.  The red line is the goal peg.  The diagonal line is the divider, which is one of the obstacles. Upper border is the Alliance Station, which is where the drivers are situated.
 ![Figure 1. Circular arc paths discovered by the first stage planner.](https://github.com/pluteski/first2017mp/blob/master/images/nested_arcs.png)
 
 ## Figure 2. Sample of paths discovered by stage 1 planner
