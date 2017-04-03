@@ -11,7 +11,7 @@ These maneuvers could probably be calculated in real-time, a la [A Path Followin
 ## Motivation
 This was initially intended as a means of using a planner to discover optimized paths based on third-degree polynomials, but due to competing project priorities and the finding that quadratic curves were adequate ended up instead utilizing only circular arcs, quickturns, and straightline paths.  
 
-## Findings
+## Benefits
 Although real-time calculation confers some advantages over a table lookup, some possible advantages of using the precalculated planning approach explored here are the following:
 * it provides the ability to comprehensively validate trajectories and optimize their path lengths in advance. 
 * it requires less on-board computing power.
