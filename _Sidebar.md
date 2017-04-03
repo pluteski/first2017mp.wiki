@@ -1,1 +1,1 @@
-![Welcome to Pluteski's Repo ](https://avatars2.githubusercontent.com/u/565172?v=3&s=460) (pronounced PLUTE-ski)
+Welcome to Pluteski's Repo.  ![Welcome to Pluteski's Repo ](https://avatars2.githubusercontent.com/u/565172?v=3&s=460) (pronounced PLUTE-ski)
