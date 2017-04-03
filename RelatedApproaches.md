@@ -26,23 +26,6 @@ To simplify the problem we consider the two-dimensional go-to-goal objective of 
 
 Further, the configuration space, including obstacles are fixed.  This means that this assumes that other than the fixed obstacles (walls, goal dividers) there is a clear path towards goal.  
 
-# Desirable solutions:
-One solution is to provide a lookup table or function which for any value of (x,y,θ), gives the entire trajectory for reaching the goal, 
-
-This assumes that the trajectory can easily be transformed by the bot into a sequence of commands, where each command is a delta voltage for the motor for each side (ΔV_left, ΔV_right).
-
-The size of the configuration space would require compressing the table into a compact format, say by fitting each trajectory with a cubic spline and then storing in a compact file format that can stored in memory.
-
-The lookup table can also be used to train a function approximator. 
-
-A second solution is to provide a function which for any value of (x,y,θ), gives a short trajectory. This may not be the full trajectory, but is guaranteed to move the bot towards the goal down an optimal path.
-
-This might allow further file compression because instead of allowing all trajectories (all possible cubic splines of arbitrary length), the available trajectories would be constrained to a predefined dictionary.
-
-Because this may not be able to provide the full trajectory it will be crucial to be able to know how long it takes for sensors to provide accurate positioning data.
-
-A potential third solution is to provide a function which for any value of (x,y,θ) gives the command (ΔVL, ΔVR), that move the bot towards the goal ideally down the optimal path. In this case the solution does not need to be transformed by the robot and can be used directly as input to the motors.
-
 # Geometric models
 The two geometric models that seem to be most popular in actual use are PRM and RRT.  The RRT seems to be favored where a path needs to be calculated in real-time.  The PRM seems to be favored for storing trajectories in a model that can be queried quickly. 
 
