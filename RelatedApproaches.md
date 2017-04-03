@@ -1,4 +1,4 @@
-We studied other approaches before settling on the one used here. Several of these are implemented in the python library [http://ompl.kavrakilab.org/OMPL_Primer.pdf](http://ompl.kavrakilab.org/OMPL_Primer.pdf). 
+We studied other approaches before settling on the one we used. Several of these are implemented in the python library [http://ompl.kavrakilab.org/OMPL_Primer.pdf](http://ompl.kavrakilab.org/OMPL_Primer.pdf). 
 
 [Real-time motion planning methods for autonomous on-road driving: State-of-the-art and future research directions, 2015](http://www.sciencedirect.com/science/article/pii/S0968090X15003447) surveys approaches used in autonomous vehicles and nicely illustrates the underlying planning approaches.
 
