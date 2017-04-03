@@ -1,6 +1,8 @@
 # Multi-stage planner 
 ## Using backwards planning and forwards planning using only circular arcs, straight line, and quickturn maneuvers.
 
+This gives a path to goal for over 99.6% of the reachable configurations using splines comprised of only circular arcs, straight lines, and rotations.
+
 ### Sample trajectories found by the planner:
 https://github.com/pluteski/first2017mp/blob/master/sample_trajectories.ipynb
 
@@ -26,7 +28,7 @@ If the planner encounters a collision with a fixed obstacle, it halts its search
 
 This is repeated for many radii r over one turn type (say, right hand), and then is repeated again over the other turn type (left hand). 
 
-That this is an optimizing planner. If a better path is found, it is used.  If a state (x',y',h') is encountered that has been solved previously, it will be overwritten with a new solution, if and only if the distance can be improved. 
+This is an optimizing planner. If a better path is found it is used.  If a state (x',y',h') is encountered that has been solved previously, it will be overwritten with the new solution if the overall distance to goal would be improved. 
 
 This is repeated again for several small perturbations of (x,y,h), because the robot can be slightly off to either side of the peg and still be able to easily deposit the gear on the peg.  Likewise, the robot can be oriented at an angle that is slightly off from perpendicular to the peg. 
 
@@ -78,6 +80,8 @@ The end result is a lookup table containing an entry for almost all of the state
 
 The trajectory for an initial state (x',y',h') gives a short route to the primary goal (x,y,h). If the trajectory has four maneuvers, the fourth stage maneuver (the straight line maneuver) would be executed first, then the quickturn, then the fleur-de-lis turn, then the circular arc into goal.
 
+See the code for further detail:
+https://github.com/pluteski/first2017mp/blob/master/motion_planner.py
 
 
 
