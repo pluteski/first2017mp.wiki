@@ -147,29 +147,29 @@ See file [results.txt](https://github.com/pluteski/first2017mp/blob/master/resul
 See the IPYNB files (e.g., [sample_trajectories.ipynb] in this github repo for additional visualizations (e.g., [sample_trajectories.ipynb](https://github.com/pluteski/first2017mp/blob/master/sample_trajectories.ipynb)) and simulation results (e.g., [test.ipynb](https://github.com/pluteski/first2017mp/blob/master/test.ipynb)).
 
 # Example summary stats from an actual run
-`MarkP-MacBook-Pro:motionplanning mark$ python motion_planner.py --dev`
-`2017-02-20 18:21:32,355 - INFO - Running motion_planner.py`
-`Running dev code block`
-`Loading config file from stage4.pickle`
-`Loading unreachables from unreachables.pickle`
-`2017-02-20 18:25:37,333 - INFO - Total number of reachable states:       2498840`
-`2017-02-20 18:25:44,046 - INFO - Num stage1 paths :   130239`
-`2017-02-20 18:25:44,046 - INFO - Num stage2 paths :  1413357`
-`2017-02-20 18:25:44,046 - INFO - Num stage3 paths :   797128`
-`2017-02-20 18:25:44,046 - INFO - Num stage4 paths :   192883`
-`2017-02-20 18:25:46,423 - INFO - Num stage1 / lh  :   127000`
-`2017-02-20 18:25:46,423 - INFO - Num stage1 / rh  :     3239`
-`2017-02-20 18:25:50,197 - INFO - Num stage2 / lh  :   651182`
-`2017-02-20 18:25:50,197 - INFO - Num stage2 / rh  :   762175`
-`2017-02-20 18:25:53,092 - INFO - Num stage3 / lh  :   797128`
-`2017-02-20 18:25:53,092 - INFO - Num stage3 / rh  :        0`
-`2017-02-20 18:25:55,902 - INFO - Num stage4 / fwd :     1832`
-`2017-02-20 18:25:55,902 - INFO - Num stage4 / rev :   191051`
-`2017-02-20 18:25:57,336 - INFO - Number of states having a path:         2533607`
-`2017-02-20 18:25:57,336 - INFO - Number of these that are unreachable:         0    (Should be 0)`
-`2017-02-20 18:25:59,619 - INFO - Number reachable states lacking path:      7977`
-`2017-02-20 18:25:59,619 - INFO - Percent reachable states having path:      99.7`
-`elapsed 4.5`
+`MarkP-MacBook-Pro:motionplanning mark$ python motion_planner.py --dev`  
+`2017-02-20 18:21:32,355 - INFO - Running motion_planner.py`  
+`Running dev code block`  
+`Loading config file from stage4.pickle`  
+`Loading unreachables from unreachables.pickle`  
+`2017-02-20 18:25:37,333 - INFO - Total number of reachable states:       2498840`  
+`2017-02-20 18:25:44,046 - INFO - Num stage1 paths :   130239`  
+`2017-02-20 18:25:44,046 - INFO - Num stage2 paths :  1413357`  
+`2017-02-20 18:25:44,046 - INFO - Num stage3 paths :   797128`  
+`2017-02-20 18:25:44,046 - INFO - Num stage4 paths :   192883`  
+`2017-02-20 18:25:46,423 - INFO - Num stage1 / lh  :   127000`  
+`2017-02-20 18:25:46,423 - INFO - Num stage1 / rh  :     3239`  
+`2017-02-20 18:25:50,197 - INFO - Num stage2 / lh  :   651182`  
+`2017-02-20 18:25:50,197 - INFO - Num stage2 / rh  :   762175`  
+`2017-02-20 18:25:53,092 - INFO - Num stage3 / lh  :   797128`  
+`2017-02-20 18:25:53,092 - INFO - Num stage3 / rh  :        0`  
+`2017-02-20 18:25:55,902 - INFO - Num stage4 / fwd :     1832`  
+`2017-02-20 18:25:55,902 - INFO - Num stage4 / rev :   191051`  
+`2017-02-20 18:25:57,336 - INFO - Number of states having a path:         2533607`  
+`2017-02-20 18:25:57,336 - INFO - Number of these that are unreachable:         0    (Should be 0)`  
+`2017-02-20 18:25:59,619 - INFO - Number reachable states lacking path:      7977`  
+`2017-02-20 18:25:59,619 - INFO - Percent reachable states having path:      99.7`  
+`elapsed 4.5`  
 
 Appendix
 http://ompl.kavrakilab.org/OMPL_Primer.pdf
