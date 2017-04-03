@@ -1,5 +1,8 @@
 Welcome to the first2017mp wiki!
 
+![Stage3 paths found for northeast peg.](https://github.com/pluteski/first2017mp/blob/master/images/stage3_paths_ne.png)
+
+
 # Origin Story
 This began as an exploratory motion planning problem posed by [Valkyrie Robotics](http://valkyrierobotics.com/), a [FIRST Robotics](https://www.firstinspires.org/) team, for the 2017 competition.
 
