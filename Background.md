@@ -5,7 +5,7 @@ This research project explored means of pre-calculating the motion planning task
 
 The approach explored here involved precalculating the trajectories and storing them in a lookup table to be queried at run time.  Simulations showed that this motion planning task could be achieved by a combination of circular arcs, quickturns, and straightline reverse maneuvers for over 99.6% of the initial positions.  
 
-* _In the following figure, the goal is located at (x,y) = (0,0). Straight line maneuvers are represented by a dashed blue line. Quickturn maneuvers are indicated by an arrow changing direction while remaining at the same location._ 
+* _The following figure shows 7 sample trajectories found by the planner. Each trajectory has up to four segments, or "stages". Each arrow gives the robot heading at the beginning or end of a stage of the trajectory. The goal is located at (x,y) = (0,0). Straight line maneuvers are represented by a dashed blue line. Quickturn maneuvers are indicated by an arrow changing direction while remaining at the same location._ 
 ![Figure 00. Examples of paths found by the planner.](https://github.com/pluteski/first2017mp/blob/master/images/stage3_paths.png)
 
 ## Alternative Approaches
