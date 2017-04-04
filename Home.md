@@ -18,6 +18,8 @@ See [Background](Background) for background, summary results, and pointers to ad
 
 See [RelatedApproaches](RelatedApproaches) for approaches that are suitable for real-time motion-planning.
 
+See [Planning Algorithm](Planning-Stages) for a description of the motion planning algorithm.
+
 * A "quickturn" maneuver is a rotation about the robot vertical axis, changing the heading without changing the (x,y) location.
 
 # End Result
