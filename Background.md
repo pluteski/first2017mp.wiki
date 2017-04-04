@@ -120,13 +120,16 @@ Note use of reverse to back away from the wall. Also note the path near goal tha
 ![Figure 11. Examples of four stage paths found by the planner.](https://github.com/pluteski/first2017mp/blob/master/images/stage4_paths.png)
 
 
-# Compute time and memory
-1. Stage 1 takes about 7 hours.
-1. Stage 2 takes about 1 hour.
-1. Stage 3 takes about 45 minutes
-1. Stage 4 takes about 20 minutes
+# Compute time and memory. On a typical end-to-end run :
+1. Calculating the unreachable states took about 30 minutes.
+1. Stage 1 took about 7 hours.
+1. Stage 2 took about 1 hour.
+1. Stage 3 took about 45 minutes
+1. Stage 4 took about 20 minutes
 
-The application can be comfortably run on a machine having eight gigabytes of memory. 
+The maximum application memory footprint depends on the size of the state space, which depends on the playing field size and the number of angle discretizations, and whether the stage utilizes the unreachable set. For the configuration used here that was roughly 5.5 gigabytes of memory.
+
+The application generates a total of 800 megabytes of disk files for the north peg, and 900 megabytes for the northeast peg. (See Disk Usage, below.)
 
 # Summary of results
 The planner is able to cover 99.6% of the state space using combinations of circular arcs, quickturns, and straightline maneuvers, including reverse direction.  
@@ -183,3 +186,33 @@ See the IPYNB files (e.g., [sample_trajectories.ipynb] in this github repo for a
 `2017-02-20 18:25:59,619 - INFO - Number reachable states lacking path:     7977`  
 `2017-02-20 18:25:59,619 - INFO - Percent reachable states having path:     99.7`  
 `elapsed 4.5`  
+
+# Disk Usage
+
+`$ du -h -d0 -c n_*.pickle`
+`188K	n_remaining.pickle`
+`1.4M	n_sample.pickle`
+ `15M	n_sample_stage2.pickle`
+ `12M	n_sample_stage4.pickle`
+`2.4M	n_sample_traj.pickle`
+`492K	n_sample_unreachables.pickle`
+`8.8M	n_stage1.pickle`
+`215M	n_stage2.pickle`
+`255M	n_stage3.pickle`
+`258M	n_stage4.pickle`
+ `36M	n_unreachables.pickle`
+`804M	total`
+
+`$ du -h -d0 -c ne_*.pickle`
+`244K	ne_remaining.pickle`
+`1.2M	ne_sample.pickle`
+ `12M	ne_sample_stage2.pickle`
+`8.6M	ne_sample_stage4.pickle`
+`2.8M	ne_sample_traj.pickle`
+`504K	ne_sample_unreachables.pickle`
+`4.8M	ne_stage1.pickle`
+`226M	ne_stage2.pickle`
+`300M	ne_stage3.pickle`
+`305M	ne_stage4.pickle`
+ `44M	ne_unreachables.pickle`
+`905M	total`
