@@ -14,9 +14,9 @@ This could be used to provide driver assist by moving the robot towards the goal
 
 
 # Findings
-See [first2017mp/wiki/Background](Background) for background, summary results, and pointers to additional visualizations and simulation results.
+See [Background](Background) for background, summary results, and pointers to additional visualizations and simulation results.
 
-See [first2017mp/wiki/RelatedApproaches](https://github.com/pluteski/first2017mp/wiki/RelatedApproaches) for approaches that are suitable for real-time motion-planning.
+See [RelatedApproaches](RelatedApproaches) for approaches that are suitable for real-time motion-planning.
 
 * A "quickturn" maneuver is a rotation about the robot vertical axis, changing the heading without changing the (x,y) location.
 
