@@ -25,3 +25,8 @@ See [first2017mp/wiki/RelatedApproaches](https://github.com/pluteski/first2017mp
 As many FIRST robotics teams will attest, some designs don't make it into the competition robot even after much investment. Likewise, the code in this repo was not deployed in the competition robot for the 2017 season because of competing priorities and resource constraints.  It turned out that it wasn't possible to implement the required dependencies.  This approach required a state estimation system that could determine the position and heading of the robot on the field based on data obtained from several sensors, including vision, gyro, accelerometer, and wheel encoders. The team decided to pursue this instead as an off-season project.
 
 The cost of this exploratory exercise was minimal relative to what other teams invest in a dropped feature. Whereas other teams might sink thousands of dollars into hardware and associated control systems while tying up multiple team members only to scrap the feature before competition, the cost of this investigation was primarily coding time by a single individual and some additional time spent running and evaluating simulations.  It was instructive as to what could be achieved with circular arcs and quickturns*, which was useful knowledge for the driver team to have, especially because the motor control system of the robot was designed around circular arcs and quickturns. 
+
+[Background](Background)
+
+[Planning Algorithm](Planning-Stages)
+
