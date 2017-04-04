@@ -190,29 +190,55 @@ See the IPYNB files (e.g., [sample_trajectories.ipynb] in this github repo for a
 # Disk Usage
 
 `$ du -h -d0 -c n_*.pickle`
+
 `188K	n_remaining.pickle`
+
 `1.4M	n_sample.pickle`
+
  `15M	n_sample_stage2.pickle`
+
  `12M	n_sample_stage4.pickle`
+
 `2.4M	n_sample_traj.pickle`
+
 `492K	n_sample_unreachables.pickle`
+
 `8.8M	n_stage1.pickle`
+
 `215M	n_stage2.pickle`
+
 `255M	n_stage3.pickle`
+
 `258M	n_stage4.pickle`
+
  `36M	n_unreachables.pickle`
+
 `804M	total`
 
+
 `$ du -h -d0 -c ne_*.pickle`
+
 `244K	ne_remaining.pickle`
+
 `1.2M	ne_sample.pickle`
+
  `12M	ne_sample_stage2.pickle`
+
 `8.6M	ne_sample_stage4.pickle`
+
 `2.8M	ne_sample_traj.pickle`
+
 `504K	ne_sample_unreachables.pickle`
+
 `4.8M	ne_stage1.pickle`
+
 `226M	ne_stage2.pickle`
+
 `300M	ne_stage3.pickle`
+
 `305M	ne_stage4.pickle`
+
  `44M	ne_unreachables.pickle`
+
 `905M	total`
+
