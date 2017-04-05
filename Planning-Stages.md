@@ -1,5 +1,5 @@
 # Multi-stage planner 
-## Using backwards planning and forwards planning using only circular arcs, straight line, and quickturn maneuvers.
+## Via backwards planning and forwards planning using only circular arcs, straight line, and quickturn maneuvers.
 
 This gives a path to goal for over 99.6% of the reachable configurations using splines comprised of only circular arcs, straight lines, and rotations.
 
