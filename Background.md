@@ -95,7 +95,7 @@ Each of these states gives a path along the shortest distance circular arc leadi
 
 ## Figure 5.  Small sample of stage 2 paths from a training run. 
 Stage 2 paths use a tight turn to join a stage 1 path (stage 1 path not show here). The turn radius is selected to be 15”, which is the smallest radius turn where the wheels on one side are in the same location before and after the maneuver. 
-[https://github.com/pluteski/first2017mp/blob/master/images/stage2_flow.png](Figure 5.  Small sample of stage 2 paths from a training run.)
+[Figure 5.  Small sample of stage 2 paths from a training run.](https://github.com/pluteski/first2017mp/blob/master/images/stage2_flow.png)
 
 ## Figure 6. Another sample of stage2 paths from a planning run.
 All of these paths use a tight right hand turn (15” radius) taking the robot to a point where there is already a left hand turn available from stage1 that takes robot directly to a goal orientation.
