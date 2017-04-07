@@ -58,7 +58,7 @@ This can be viewed as a simplified form of a state lattice based planner using a
    * This brings total coverage to 99.6%
 1. Configure planner to robot and playing field specifications
    * Set collision map and goal state to cad specs
-   * Moved robot origin from nose to robot center (TBD)
+   * Moved robot origin from nose to robot center to allow zero radius turns ("quickturn")
 1. Minimize memory footprint by byte-packing state configuration data
    * Storing state as byte array instead of dictionary reduced memory consumption by over 80%.
 1. Create iPython notebooks for simulating planner stages and visualizing results.
