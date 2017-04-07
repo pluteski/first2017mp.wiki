@@ -15,7 +15,7 @@ These maneuvers could be calculated in real-time, a la [A Path Following a Circu
 This was initially intended as an offline planner to discover optimized paths based on third-degree polynomials. In the course of exploring that avenue we found that splines comprised of quadratic curves were adequate. We ended up utilizing only circular arcs, quickturns, and straightline paths, which sufficed to cover over 99.6% of the state space.
 
 ## Benefits
-Although real-time calculation confers some advantages over a table lookup, some possible advantages of using the precalculated planning approach explored here are the following:
+Although real-time calculation confers important advantages over a table lookup, some possible advantages of using the precalculated planning approach explored here are the following:
 * it provides the ability to comprehensively validate trajectories and optimize their path lengths in advance. 
 * it requires less on-board computing power.
 * it can be useful for validating a real-time approach in simulations.  
