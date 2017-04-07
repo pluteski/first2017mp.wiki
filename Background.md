@@ -59,6 +59,8 @@ This can be viewed as a simplified form of a state lattice based planner using a
 1. Configure planner to robot and playing field specifications
    * Set collision map and goal state to cad specs
    * Moved robot origin from nose to robot center (TBD)
+1. Minimize memory footprint by byte-packing state configuration data
+   * Storing state as byte array instead of dictionary reduced memory consumption by over 80%.
 1. Create iPython notebooks for simulating planner stages and visualizing results.
    * Collision map
    * Field drawings
