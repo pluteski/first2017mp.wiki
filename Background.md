@@ -15,7 +15,7 @@ Although it might require an additional CPU to offload the task from the base Ro
 This was initially intended as an offline planner to discover optimized paths based on third-degree polynomials. In the course of exploring that avenue we found that splines comprised of quadratic curves were adequate. We ended up utilizing only circular arcs, quickturns, and straightline paths, which sufficed to cover over 99.6% of the state space.
 
 ## Benefits
-Although real-time calculation confers important advantages over a table lookup, some possible advantages of using the precalculated planning approach explored here are the following:
+Although real-time calculation confers important advantages over a precalculated table lookup, some possible advantages of using the precalculated planning approach explored here are the following:
 * it provides the ability to comprehensively validate trajectories and optimize paths in advance. 
 * it requires much less on-board computing power.
 * is easily integrated with lookahead, basing the plan on where the robot is going to be in 50 milliseconds rather than where it is now.
