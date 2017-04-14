@@ -116,6 +116,7 @@ Some of the stage2 paths are 15” turns and the others are quick turns. A quick
 ![Figure 9. Examples of paths found by the planner having two stages. ](https://github.com/pluteski/first2017mp/blob/master/images/stage2_paths_2.png)
 
 ## Figure 10. Examples of 3 stage paths found by the planner.
+The dotted blue lines represent the robot traveling a straight line, which for each of the cases shown here the robot is in reverse direction.
 ![Figure 10. Examples of paths found by the planner having three stages.](https://github.com/pluteski/first2017mp/blob/master/images/stage3_paths.png)
 
 ## Figure 11. Examples of 4 stage paths found by the planner. 
