@@ -18,7 +18,7 @@ This was initially intended as an offline planner to discover optimized paths ba
 Although real-time calculation confers important advantages over a table lookup, some possible advantages of using the precalculated planning approach explored here are the following:
 * it provides the ability to comprehensively validate trajectories and optimize paths in advance. 
 * it requires much less on-board computing power.
-* easily supports lookahead, predicting where the robot is going to be in 50 milliseconds rather than basing its recommendation on just where it is now.
+* easily supports lookahead, by calculating where the robot is going to be in 50 milliseconds rather than basing its recommendation on just where it is now.
 * it can be useful for validating a real-time approach in simulations.  
 * it can be used as a fallback system for a real-time approach.
 
