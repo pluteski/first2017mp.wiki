@@ -24,11 +24,9 @@ See [Planning-Stages](Planning-Stages) for a description of the motion planning 
 
 # End Result
 
-As many FIRST robotics teams will attest, some designs don't make it into the competition robot even after much investment. As such it was not deployed in the competition robot for the 2017 season because it wasn't possible for this small but scrappy team to implement the required dependencies.  This approach required a state estimation system that could predict the position and heading of the robot on the field 50 milliseconds in advance based on data obtained from several sensors, including vision, gyro, accelerometer, and wheel encoders. However, the team plans to work with it in offseason.
+This approach is fully tested and ready for integration. It requires a state estimation system to predict the position and heading of the robot on the field 50 milliseconds in advance based on data obtained from several sensors, including vision, gyro, accelerometer, and wheel encoders. The team plans to work on it as an off-season project in preparation for the 2018 season.
 
-The cost of this exploratory exercise was minimal relative to what other teams invest in a dropped feature. Whereas other teams might sink thousands of dollars into hardware and associated control systems while tying up multiple team members only to scrap the feature before competition, the cost of this investigation was primarily coding time by a single individual and some additional time spent running and evaluating simulations.  It was instructive as to what could be achieved with circular arcs and quickturns*, which was useful knowledge for the driver team to have, especially because the motor control system of the robot was designed around circular arcs and quickturns. 
-
-The team is planning to implement this as an off-season project in preparation for the 2018 season.
+The outcome was extremely insightful as to what could be achieved with circular arcs and quickturns*, which was useful knowledge for the driver team to have, especially because the motor control system of the robot was designed around circular arcs and quickturns. 
 
 [Background](Background)
 
