@@ -28,6 +28,8 @@ This approach is fully tested and ready for integration. It requires a state est
 
 The outcome was extremely insightful as to what could be achieved with circular arcs and quickturns*, which was useful knowledge for the driver team to have, especially because the motor control system of the robot was designed around circular arcs and quickturns. 
 
+**MORE**:
+
 [Background](Background)
 
 [Planning Algorithm](Planning-Stages)
