@@ -1,4 +1,5 @@
 # **FIRST 2017 Motion Planning** for go to goal driver assist
+See [Home](Home)
 
 ## Findings
 This research project explored means of pre-calculating the motion planning task related to placing a peg once the goal was in view of the robot vision system. The vision system was able to determine position relative to the goal based on reflector strips situated on either side of the goal. 
