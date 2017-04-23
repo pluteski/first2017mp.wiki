@@ -1,4 +1,4 @@
-Welcome to the first2017mp wiki!
+Welcome to the wiki for this project.
 
 ![Stage3 paths found for northeast peg.](https://github.com/pluteski/first2017mp/blob/master/images/stage3_paths_ne.png)
 
